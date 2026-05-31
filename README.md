@@ -2,9 +2,7 @@
 
 ## Project Summary
 
-This project implements an end-to-end distributed graph analytics pipeline for analyzing Twitter/X follower relationships. The system streams graph edges through Apache Kafka, cleans and validates the data using Apache Flink, performs graph analytics using Apache Spark GraphX, and stores the final analytics results in Neo4j for querying and visualization.
-
-The project computes influencer rankings using PageRank and in-degree, detects communities using Label Propagation, and demonstrates sentiment propagation using seed sentiment scores. A sampled subset of the MPI-SWS Twitter graph was used locally to process approximately 82,000 users and 100,000 relationships.
+This project implements an end-to-end distributed graph analytics pipeline for analyzing Twitter/X follower relationships. The system streams graph edges through Apache Kafka, cleans and validates the data using Apache Flink, performs graph analytics using Apache Spark GraphX, and stores the final analytics results in Neo4j for querying and visualization. Influencer rankings are computed using PageRank and in-degree, communities detected using Label Propagation, and sentiment propagation demo'd using seed sentiment scores. A sampled subset of the MPI-SWS Twitter graph was used locally to process approximately 82,000 users and 100,000 relationships.
 
 
 End-to-end pipeline:
@@ -27,7 +25,7 @@ Neo4j: store users, relationships, analytics properties, visualize graph
 2. **Community detection**: GraphX Label Propagation on an undirected view of the follow graph.
 3. **Sentiment propagation**: seed sentiment scores are propagated in the influence direction `followed_user -> follower_user`.
 
-Important: the Twitter MPI-SWS follow-link graph does not include tweet text. This project therefore uses `data/sentiment_seeds.tsv` as the sentiment source. For a stronger report, replace that file with sentiment scores produced from tweets or another sentiment dataset.
+Important: the Twitter MPI-SWS follow-link graph does not include tweet text. This project therefore uses `data/sentiment_seeds.tsv` as the sentiment source. 
 
 ## Requirements
 
@@ -36,13 +34,11 @@ Important: the Twitter MPI-SWS follow-link graph does not include tweet text. Th
 - Internet access during first build, because Docker and Maven download images/dependencies
 - Recommended local resources: 8 GB RAM minimum, 12+ GB free disk
 
-The sample data runs on a laptop. The full MPI-SWS graph has billions of edges, so run a sampled subset locally unless your lab provides a real cluster/HDFS setup.
-
 ## Quick start
 
 ```bash
-unzip twitter-x-social-graph-lab.zip
-cd twitter-x-social-graph-lab
+git clone github.com/Arfa01/twitter-x-social-graph-analysis.git
+cd twitter-x-social-graph-analysis
 chmod +x scripts/*.sh producer/*.py neo4j/*.py
 ./scripts/run_pipeline.sh
 ```
@@ -248,14 +244,7 @@ python scripts/sample_edges.py \
 
 ## Screenshot list for submission
 
-See `scripts/screenshots_checklist.md`. Minimum recommended screenshots:
-
-1. Kafka topic messages from console consumer.
-2. Flink dashboard showing completed `Twitter/X Kafka Edge Cleaner` job.
-3. `data/processed/edges_clean.tsv` terminal output.
-4. Spark GraphX summary and top influencer terminal output.
-5. Neo4j table query for top influencers.
-6. Neo4j graph visualization showing `(:User)-[:FOLLOWS]->(:User)` relationships.
+For visualization of Flink dashboard and Neo4j graphs, see [Screenshots]("screenhots report"/"ARFA RIAZ - Report of Final Lab Exam Project.pdf")
 
 ## Troubleshooting
 
