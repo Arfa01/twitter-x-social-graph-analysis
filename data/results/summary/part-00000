@@ -1,0 +1,8 @@
+metric	value
+vertices	82718
+edges	100031
+sentiment_seed_users	4
+community_iterations	8
+sentiment_iterations	10
+edge_direction	follower_follows_followed
+sentiment_flow_direction	followed_to_follower
