@@ -244,7 +244,7 @@ python scripts/sample_edges.py \
 
 ## Screenshot list for submission
 
-For visualization of Flink dashboard and Neo4j graphs, see [Screenshots]("screenhots report"/"ARFA RIAZ - Report of Final Lab Exam Project.pdf")
+For visualization of Flink dashboard and Neo4j graphs, see [Screenshots](<screenhots report/ARFA RIAZ - Report of Final Lab Exam Project.pdf>)
 
 ## Troubleshooting
 
