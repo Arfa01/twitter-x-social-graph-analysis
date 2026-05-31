@@ -4,6 +4,7 @@
 
 This project implements an end-to-end distributed graph analytics pipeline for analyzing Twitter/X follower relationships. The system streams graph edges through Apache Kafka, cleans and validates the data using Apache Flink, performs graph analytics using Apache Spark GraphX, and stores the final analytics results in Neo4j for querying and visualization. Influencer rankings are computed using PageRank and in-degree, communities detected using Label Propagation, and sentiment propagation demo'd using seed sentiment scores. A sampled subset of the MPI-SWS Twitter graph was used locally to process approximately 82,000 users and 100,000 relationships.
 
+### See visualization of Flink dashboard & Neo4j graphs in: screenhots report/
 
 End-to-end pipeline:
 
@@ -241,10 +242,6 @@ python scripts/sample_edges.py \
   --limit 100000 \
   --reverse
 ```
-
-## Screenshot list for submission
-
-For visualization of Flink dashboard and Neo4j graphs, see [Screenshots](<screenhots report/ARFA RIAZ - Report of Final Lab Exam Project.pdf>)
 
 ## Troubleshooting
 
